@@ -1538,6 +1538,312 @@
       display: none;
     }
 
+
+    /* ---------- Аватарки ---------- */
+    .av {
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-weight: 600;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .av-18 {
+      width: 18px;
+      height: 18px;
+      font-size: 9px;
+    }
+
+    .av-36 {
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+    }
+
+    .av-64 {
+      width: 64px;
+      height: 64px;
+      font-size: 26px;
+    }
+
+    .avatar-slot {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .avatar-slot .av {
+      animation: avIn .22s ease-out;
+    }
+
+    @keyframes avIn {
+      from {
+        opacity: 0;
+        transform: scale(.7);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .msg.theirs .msg-row {
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .msg.theirs .msg-menu-btn {
+      align-self: center;
+    }
+
+    .msg.theirs .name,
+    .msg.theirs .reactions,
+    .msg.theirs time.stamp {
+      margin-left: 44px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-slot .av {
+        animation: none;
+      }
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-ui);
+      font: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 0;
+      margin-right: 12px;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .account-row>div {
+      min-width: 0;
+    }
+
+    /* окно обрезки фото */
+    #crop-stage {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 6px auto 16px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #crop-stage.drag {
+      cursor: grabbing;
+    }
+
+    #crop-canvas {
+      display: block;
+      width: 260px;
+      height: 260px;
+    }
+
+    #crop-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 0 400px rgba(0, 0, 0, .55);
+      border: 2px solid rgba(255, 255, 255, .85);
+    }
+
+    #crop-zoom {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 0 0 16px;
+    }
+
+    /* ---------- Реакции ---------- */
+    .reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .reactions:empty {
+      display: none;
+    }
+
+    .msg.mine .reactions {
+      justify-content: flex-end;
+    }
+
+    .react-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 9px 0 7px;
+      border-radius: 14px;
+      border: 1px solid var(--border-2);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .react-chip:hover {
+      border-color: var(--muted);
+    }
+
+    .react-chip.mine {
+      border-color: var(--accent-ui);
+      background: color-mix(in srgb, var(--accent-ui) 20%, var(--surface-2));
+    }
+
+    .chip-emoji {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .chip-n {
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .chip-avs {
+      display: flex;
+    }
+
+    .chip-avs .av {
+      margin-left: -6px;
+      box-shadow: 0 0 0 1.5px var(--surface-2);
+    }
+
+    .chip-avs .av:first-child {
+      margin-left: 0;
+    }
+
+    .react-chip.mine .chip-avs .av {
+      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent-ui) 20%, var(--surface-2));
+    }
+
+    #msg-menu {
+      min-width: 236px;
+    }
+
+    #msg-menu .quick-reacts {
+      display: flex;
+      gap: 2px;
+      padding: 2px 2px 6px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #msg-menu .quick-reacts button {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 11px;
+      font-size: 21px;
+      justify-content: center;
+      gap: 0;
+    }
+
+    #msg-menu .quick-reacts button.on {
+      background: color-mix(in srgb, var(--accent-ui) 24%, transparent);
+    }
+
+    #msg-menu .quick-reacts button.more {
+      color: var(--muted);
+    }
+
+    #emoji-picker {
+      position: fixed;
+      z-index: 2100;
+      width: 322px;
+      max-width: calc(100vw - 16px);
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-2);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      animation: menuIn .12s ease-out;
+      transform-origin: top left;
+    }
+
+    .ep-tabs {
+      display: flex;
+      gap: 2px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ep-tabs button {
+      flex: 1;
+      border: none;
+      background: none;
+      border-radius: 9px;
+      padding: 6px 0;
+      font-size: 18px;
+      cursor: pointer;
+      opacity: .55;
+    }
+
+    .ep-tabs button.on {
+      opacity: 1;
+      background: var(--surface-2);
+    }
+
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      height: 216px;
+      overflow-y: auto;
+      align-content: start;
+    }
+
+    .ep-grid button {
+      border: none;
+      background: none;
+      border-radius: 9px;
+      font-size: 22px;
+      padding: 5px 0;
+      cursor: pointer;
+    }
+
+    .ep-grid button:hover {
+      background: var(--surface-2);
+    }
+
+    .ep-grid button.on {
+      background: color-mix(in srgb, var(--accent-ui) 24%, transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #emoji-picker {
+        animation: none;
+      }
+    }
+
     /* ---------- Админка ---------- */
     #admin {
       position: fixed;
@@ -1759,7 +2065,7 @@
         </button>
         <span id="version-badge"><img alt=""
             src="data:image/png;base64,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" />Elegram
-          v0.18.0</span>
+          v0.19.0</span>
       </div>
     </aside>
 
@@ -1851,9 +2157,16 @@
       <div class="set-block" id="account-block">
         <p class="eyebrow">Аккаунт</p>
         <div class="account-row">
-          <span class="avatar" id="account-avatar">?</span>
-          <div><b id="account-nick"></b><small>вход по нику и паролю</small></div>
+          <span class="av av-64" id="account-avatar">?</span>
+          <div>
+            <b id="account-nick"></b><small>вход по нику и паролю</small>
+            <div>
+              <button type="button" class="link-btn" id="avatar-change">Сменить фото</button>
+              <button type="button" class="link-btn hidden" id="avatar-remove">Убрать</button>
+            </div>
+          </div>
         </div>
+        <input type="file" id="avatar-file" accept="image/*" class="hidden" />
         <button type="button" class="btn btn-secondary" id="pw-toggle">Сменить пароль</button>
         <div id="pw-form" class="hidden">
           <input type="password" id="pw-current" placeholder="Текущий пароль" autocomplete="current-password" />
@@ -1944,8 +2257,23 @@
     </div>
   </div>
 
+  <!-- ============ ФОТО ПРОФИЛЯ ============ -->
+  <div id="crop-overlay" class="overlay hidden">
+    <div class="modal-card" style="max-width:340px;">
+      <h2 class="display">Фото профиля</h2>
+      <p class="lead" style="margin-bottom:6px;">Двигай фото и меняй масштаб.</p>
+      <div id="crop-stage"><canvas id="crop-canvas" width="260" height="260"></canvas>
+        <div id="crop-ring"></div>
+      </div>
+      <input type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1" aria-label="Масштаб" />
+      <button class="btn" id="crop-save">Сохранить</button>
+      <button class="btn btn-secondary" id="crop-cancel" style="margin-top:10px;">Отмена</button>
+    </div>
+  </div>
+
   <!-- Трей действий над сообщением -->
   <div id="msg-menu" class="hidden" role="menu"></div>
+  <div id="emoji-picker" class="hidden"></div>
   <div id="toast" class="hidden" role="status"></div>
 
   <script>
@@ -2466,15 +2794,25 @@
       }
       const row = document.createElement('div');
       row.className = 'msg-row';
+      if (!mine) {
+        const slot = document.createElement('span');   // сюда попадёт аватарка, если это последнее сообщение серии
+        slot.className = 'avatar-slot';
+        row.appendChild(slot);
+      }
       row.appendChild(bubble);
       row.appendChild(buildMsgMenuBtn(msg, wrap));
       wrap.appendChild(row);
+
+      const rx = document.createElement('div');
+      rx.className = 'reactions';
+      wrap.appendChild(rx);
 
       const time = document.createElement('time');
       time.className = 'stamp';
       time.textContent = stampText(msg);
       wrap.appendChild(time);
       wrap._msg = msg;
+      renderReactions(wrap);
       return wrap;
     }
 
@@ -2505,6 +2843,7 @@
               lastSeenId = snap.docs[snap.docs.length - 1].id;
             }
             isInitialLoad = false;
+            refreshAvatars();
             resetScrollState();
             return;
           }
@@ -2536,11 +2875,17 @@
                 const fresh = renderMessage(data, id);
                 el.replaceWith(fresh);
                 pulseEdited(fresh);
+                refreshAvatars();
               } else {
                 // сервер проставил время — обновляем только его
                 const t = el.querySelector('time.stamp');
                 if (el._msg) el._msg.timestamp = data.timestamp;
                 if (t) t.textContent = stampText(Object.assign({}, el._msg || {}, data));
+                // реакции поменялись — перерисовываем только их
+                if (JSON.stringify(old.reactions || {}) !== JSON.stringify(data.reactions || {})) {
+                  el._msg.reactions = data.reactions;
+                  renderReactions(el);
+                }
               }
             } else if (ch.type === 'removed') {
               const el = findMsgEl(id);
@@ -2548,6 +2893,7 @@
             }
           });
           if (added.length) {
+            refreshAvatars();
             const mineAdded = added.some(el => el._msg && isMine(el._msg));
             if (mineAdded || stickBottom) {
               // я сам написал или и так был внизу — едем вниз
@@ -2948,6 +3294,22 @@
       const actions = MESSAGE_ACTIONS.filter(a => a.available(msg));
       if (actions.length === 0) return;
       menuEl.innerHTML = '';
+      const mineSet = new Set(myReactions(msg));
+      const quick = document.createElement('div');
+      quick.className = 'quick-reacts';
+      QUICK_REACTIONS.forEach(em => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = em; b.setAttribute('aria-label', 'Реакция ' + em);
+        if (mineSet.has(em)) b.classList.add('on');
+        b.addEventListener('click', () => {closeMsgMenu(); toggleReaction(msg, em);});
+        quick.appendChild(b);
+      });
+      const more = document.createElement('button');
+      more.type = 'button'; more.className = 'more'; more.setAttribute('aria-label', 'Другие реакции');
+      more.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.5v11M3.5 9h11"/></svg>';
+      more.addEventListener('click', () => {closeMsgMenu(); openEmojiPicker(btn, msg, wrap);});
+      quick.appendChild(more);
+      menuEl.appendChild(quick);
       actions.forEach(a => {
         const item = document.createElement('button');
         item.type = 'button'; item.setAttribute('role', 'menuitem');
@@ -3198,6 +3560,7 @@
     function animateRemove(el) {
       if (el.dataset.removing) return;
       el.dataset.removing = '1';
+      refreshAvatars();     // аватарка переезжает к предыдущему сообщению
       const finish = () => {
         el.remove();
         const list = document.getElementById('messages');
@@ -3348,9 +3711,12 @@
       if (same && authScreen.classList.contains('hidden')) return;
 
       migrateLegacyHistory();
-      ensureUserDoc(user, nick);
+      ensureUserDoc(user, nick).then(() => {
+        userCache.delete(user.uid); userLoads.delete(user.uid);
+        getUser(user.uid).then(updateAccountAvatar);
+      });
       document.getElementById('account-nick').textContent = nick;
-      document.getElementById('account-avatar').textContent = (Array.from(nick)[0] || '?').toUpperCase();
+      updateAccountAvatar();
       document.getElementById('uid-text').textContent = user.uid;
       document.getElementById('auth-pass').value = '';
       document.getElementById('auth-pass2').value = '';
@@ -3385,7 +3751,8 @@
     function signedOutCleanup() {
       if (unsubscribe) {unsubscribe(); unsubscribe = null;}
       if (unsubscribeSettings) {unsubscribeSettings(); unsubscribeSettings = null;}
-      stopTyping(); resetTyping();
+      stopTyping(); resetTyping(); closeEmojiPicker();
+      userCache.clear(); userLoads.clear();
       currentRoom = null; myUid = null; myName = '';
       clearReply(); closeMsgMenu();
       ['newchat-overlay', 'settings-overlay', 'participants-overlay', 'confirm-overlay', 'admin'].forEach(id =>
@@ -3533,6 +3900,311 @@
         });
       }, () => { });
     }
+
+    /* ====================== ПРОФИЛИ И АВАТАРКИ ====================== */
+    const userCache = new Map();   // uid -> { nick, avatar }
+    const userLoads = new Map();   // uid -> Promise (чтобы не читать один профиль дважды)
+
+    function avatarColor(key) {
+      let h = 0;
+      for (const ch of String(key)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return 'hsl(' + (h % 360) + ' 48% 42%)';
+    }
+    function validAvatar(a) {return typeof a === 'string' && a.startsWith('data:image/');}
+    function getUser(uid) {
+      if (userCache.has(uid)) return Promise.resolve(userCache.get(uid));
+      if (!userLoads.has(uid)) {
+        userLoads.set(uid, db.collection('users').doc(uid).get()
+          .then(d => {const u = d.exists ? d.data() : {}; userCache.set(uid, u); return u;})
+          .catch(() => {userCache.set(uid, {}); return {};}));
+      }
+      return userLoads.get(uid);
+    }
+    function paintAvatar(el, name, avatar) {
+      el.textContent = '';
+      if (validAvatar(avatar)) {
+        const img = document.createElement('img');
+        img.alt = ''; img.src = avatar;
+        el.style.background = 'none';
+        el.appendChild(img);
+      } else {
+        el.style.background = avatarColor(el.dataset.key || name || '?');
+        el.textContent = (Array.from(name || '•')[0] || '•').toUpperCase();
+      }
+    }
+    function makeAvatar(uid, name, sizeClass) {
+      const el = document.createElement('span');
+      el.className = 'av ' + sizeClass;
+      el.dataset.key = uid || ('n:' + name);
+      const cached = uid ? userCache.get(uid) : null;
+      paintAvatar(el, (cached && cached.nick) || name, cached && cached.avatar);
+      if (uid && !cached) {
+        getUser(uid).then(u => paintAvatar(el, u.nick || name, u.avatar));
+      }
+      return el;
+    }
+
+    /* Аватарка — у последнего сообщения серии подряд от одного человека (как в Telegram) */
+    function senderKeyOf(el) {const m = el._msg; return m ? (m.uid || ('n:' + m.name)) : '';}
+    function refreshAvatars() {
+      const els = Array.from(document.querySelectorAll('#messages .msg')).filter(e => e._msg && !e.dataset.removing);
+      els.forEach((el, i) => {
+        if (el.classList.contains('mine')) return;
+        const slot = el.querySelector('.avatar-slot'); if (!slot) return;
+        const next = els[i + 1];
+        const last = !next || next.classList.contains('mine') || senderKeyOf(next) !== senderKeyOf(el);
+        if (last && !slot.firstChild) slot.appendChild(makeAvatar(el._msg.uid, el._msg.name, 'av-36'));
+        else if (!last && slot.firstChild) slot.textContent = '';
+      });
+    }
+
+    function updateAccountAvatar() {
+      const el = document.getElementById('account-avatar');
+      const u = (myUid && userCache.get(myUid)) || {};
+      el.dataset.key = myUid || '';
+      paintAvatar(el, myName, u.avatar);
+      document.getElementById('avatar-remove').classList.toggle('hidden', !validAvatar(u.avatar));
+    }
+    async function saveMyAvatar(dataUrl) {
+      try {
+        await db.collection('users').doc(myUid).set({
+          nick: myName, nickKey: nickKey(myName),
+          avatar: dataUrl === null ? firebase.firestore.FieldValue.delete() : dataUrl
+        }, {merge: true});
+        const prev = userCache.get(myUid) || {};
+        userCache.set(myUid, Object.assign({}, prev, {nick: myName, avatar: dataUrl === null ? undefined : dataUrl}));
+        updateAccountAvatar();
+        showToast(dataUrl === null ? 'Фото убрано' : 'Фото обновлено');
+        return true;
+      } catch (e) {
+        showToast('Не удалось сохранить фото');
+        return false;
+      }
+    }
+
+    /* ---- окно обрезки: двигаем и масштабируем, на выходе квадрат 160×160 ---- */
+    const CROP = 260, CROP_OUT = 160;
+    const cropOverlay = document.getElementById('crop-overlay');
+    const cropStage = document.getElementById('crop-stage');
+    const cropCtx = document.getElementById('crop-canvas').getContext('2d');
+    const cropZoomEl = document.getElementById('crop-zoom');
+    let cropImg = null, cropBase = 1, cropZoom = 1, cropX = 0, cropY = 0, cropDrag = null;
+
+    function cropScale() {return cropBase * cropZoom;}
+    function clampCrop() {
+      const s = cropScale();
+      cropX = Math.min(0, Math.max(CROP - cropImg.width * s, cropX));
+      cropY = Math.min(0, Math.max(CROP - cropImg.height * s, cropY));
+    }
+    function drawCrop() {
+      cropCtx.fillStyle = '#fff'; cropCtx.fillRect(0, 0, CROP, CROP);
+      const s = cropScale();
+      cropCtx.drawImage(cropImg, cropX, cropY, cropImg.width * s, cropImg.height * s);
+    }
+    function openCrop(file) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        cropImg = img;
+        cropBase = Math.max(CROP / img.width, CROP / img.height);
+        cropZoom = 1; cropZoomEl.value = 1;
+        cropX = (CROP - img.width * cropBase) / 2;
+        cropY = (CROP - img.height * cropBase) / 2;
+        drawCrop();
+        cropOverlay.classList.remove('hidden');
+      };
+      img.onerror = () => {URL.revokeObjectURL(url); showToast('Не удалось открыть картинку');};
+      img.src = url;
+    }
+    function closeCrop() {cropOverlay.classList.add('hidden'); cropImg = null;}
+
+    cropZoomEl.addEventListener('input', () => {
+      if (!cropImg) return;
+      const oldS = cropScale();
+      const cx = (CROP / 2 - cropX) / oldS, cy = (CROP / 2 - cropY) / oldS;   // точка по центру остаётся на месте
+      cropZoom = parseFloat(cropZoomEl.value);
+      const s = cropScale();
+      cropX = CROP / 2 - cx * s; cropY = CROP / 2 - cy * s;
+      clampCrop(); drawCrop();
+    });
+    cropStage.addEventListener('pointerdown', e => {
+      if (!cropImg) return;
+      cropStage.setPointerCapture(e.pointerId);
+      cropStage.classList.add('drag');
+      cropDrag = {x: e.clientX, y: e.clientY, ox: cropX, oy: cropY};
+    });
+    cropStage.addEventListener('pointermove', e => {
+      if (!cropDrag) return;
+      cropX = cropDrag.ox + (e.clientX - cropDrag.x);
+      cropY = cropDrag.oy + (e.clientY - cropDrag.y);
+      clampCrop(); drawCrop();
+    });
+    ['pointerup', 'pointercancel'].forEach(ev => cropStage.addEventListener(ev, () => {cropDrag = null; cropStage.classList.remove('drag');}));
+    cropStage.addEventListener('wheel', e => {
+      if (!cropImg) return;
+      e.preventDefault();
+      cropZoomEl.value = Math.min(3, Math.max(1, parseFloat(cropZoomEl.value) - e.deltaY * 0.002));
+      cropZoomEl.dispatchEvent(new Event('input'));
+    }, {passive: false});
+
+    document.getElementById('crop-cancel').addEventListener('click', closeCrop);
+    document.getElementById('crop-save').addEventListener('click', async () => {
+      if (!cropImg) return;
+      const out = document.createElement('canvas');
+      out.width = out.height = CROP_OUT;
+      const c = out.getContext('2d');
+      c.fillStyle = '#fff'; c.fillRect(0, 0, CROP_OUT, CROP_OUT);
+      const k = CROP_OUT / CROP, s = cropScale();
+      c.drawImage(cropImg, cropX * k, cropY * k, cropImg.width * s * k, cropImg.height * s * k);
+      const ok = await saveMyAvatar(out.toDataURL('image/jpeg', 0.85));
+      if (ok) closeCrop();
+    });
+    document.getElementById('avatar-change').addEventListener('click', () => document.getElementById('avatar-file').click());
+    document.getElementById('avatar-file').addEventListener('change', e => {
+      const f = e.target.files[0]; e.target.value = '';
+      if (f) openCrop(f);
+    });
+    document.getElementById('avatar-remove').addEventListener('click', () => saveMyAvatar(null));
+
+    /* ====================== РЕАКЦИИ ====================== */
+    const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '🔥'];
+    const MAX_MY_REACTIONS = 8;
+    const EMOJI_SETS = [
+      {icon: '😀', list: '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖'},
+      {icon: '👋', list: '👍 👎 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👋 🤚 ✋ 🖖 👏 🙌 🤲 🤝 🙏 ✍️ 💪 🧠 👀 👅 👄 💋 🫶 🫡 🫠 🤷 🤦 🙈 🙉 🙊'},
+      {icon: '❤️', list: '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💞 💓 💗 💖 💘 💝 ✨ ⭐ 🌟 💫 🔥 💥 💯 💢 💦 💤 🎉 🎊 🎈 🎁 🏆 🥇 👑 💎'},
+      {icon: '🐱', list: '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦆 🦅 🦉 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🦑 🐠 🐬 🐳 🦈 🐊 🐘 🦒 🐒'},
+      {icon: '🍕', list: '🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🌽 🥕 🍞 🧀 🍗 🍔 🍟 🍕 🌭 🌮 🍣 🍜 🍩 🍪 🎂 🍰 🍫 🍬 ☕ 🍺 🍷 🥂 🍾'},
+      {icon: '⚽', list: '⚽ 🏀 🏈 ⚾ 🎾 🏐 🎮 🎯 🎲 🎵 🎶 🎤 🎧 📷 💻 📱 💡 🔔 📌 📎 ✏️ 📚 🔑 🔒 🚀 ✈️ 🚗 🏠 🌈 ☀️ 🌙 ⛄ 🌊 🌹 🌸 🍀 🌍'}
+    ];
+
+    function reactionMap(msg) {                       // эмодзи -> [uid, ...]
+      const map = new Map();
+      Object.entries(msg.reactions || {}).forEach(([uid, list]) => {
+        (Array.isArray(list) ? list : []).forEach(e => {
+          if (!map.has(e)) map.set(e, []);
+          map.get(e).push(uid);
+        });
+      });
+      return map;
+    }
+    function myReactions(msg) {
+      const l = (msg.reactions || {})[myUid];
+      return Array.isArray(l) ? l : [];
+    }
+
+    async function toggleReaction(msg, emoji) {
+      const cur = myReactions(msg);
+      const has = cur.includes(emoji);
+      if (!has && cur.length >= MAX_MY_REACTIONS) {showToast('Не больше ' + MAX_MY_REACTIONS + ' реакций на сообщение'); return;}
+      const next = has ? cur.filter(e => e !== emoji) : cur.concat(emoji);
+      try {
+        await db.collection('rooms').doc(roomId).collection('messages').doc(msg.id).update(
+          new firebase.firestore.FieldPath('reactions', myUid),
+          next.length ? next : firebase.firestore.FieldValue.delete()
+        );
+      } catch (e) {
+        showToast('Не удалось поставить реакцию');
+      }
+    }
+
+    /* Плашка реакции: до 3 человек — их аватарки, 4 и больше — число */
+    function buildChip(msg, emoji, uids) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'react-chip' + (uids.includes(myUid) ? ' mine' : '');
+      chip.dataset.emoji = emoji;
+      const e = document.createElement('span');
+      e.className = 'chip-emoji'; e.textContent = emoji;
+      chip.appendChild(e);
+      if (uids.length <= 3) {
+        const avs = document.createElement('span');
+        avs.className = 'chip-avs';
+        uids.forEach(uid => avs.appendChild(makeAvatar(uid, '', 'av-18')));
+        chip.appendChild(avs);
+      } else {
+        const n = document.createElement('span');
+        n.className = 'chip-n'; n.textContent = String(uids.length);
+        chip.appendChild(n);
+      }
+      Promise.all(uids.map(getUser)).then(us => {chip.title = us.map(u => u.nick || '…').join(', ');});
+      chip.addEventListener('click', ev => {ev.stopPropagation(); toggleReaction(msg, emoji);});
+      return chip;
+    }
+    function popChip(chip) {
+      if (REDUCED_MOTION || !chip.animate) return;
+      chip.animate([
+        {transform: 'scale(.6)', opacity: .4},
+        {transform: 'scale(1.12)', opacity: 1, offset: .6},
+        {transform: 'none', opacity: 1}
+      ], {duration: 280, easing: 'ease-out'});
+    }
+    function renderReactions(el) {
+      const box = el.querySelector('.reactions');
+      if (!box || !el._msg) return;
+      const msg = el._msg;
+      const prev = el._rxSig;                 // при первой отрисовке анимации нет
+      const sig = {}, chips = [];
+      Array.from(reactionMap(msg).entries())
+        .sort((a, b) => b[1].length - a[1].length)
+        .forEach(([emoji, uids]) => {
+          sig[emoji] = uids.slice().sort().join(',');
+          const chip = buildChip(msg, emoji, uids);
+          if (prev && prev[emoji] !== sig[emoji]) popChip(chip);
+          chips.push(chip);
+        });
+      el._rxSig = sig;
+      box.replaceChildren(...chips);
+    }
+
+    /* ---- полный выбор эмодзи ---- */
+    const emojiEl = document.getElementById('emoji-picker');
+    function closeEmojiPicker() {emojiEl.classList.add('hidden'); emojiEl.innerHTML = '';}
+    function openEmojiPicker(anchorBtn, msg, wrap) {
+      closeEmojiPicker();
+      const mine = new Set(myReactions(msg));
+      const tabs = document.createElement('div'); tabs.className = 'ep-tabs';
+      const grid = document.createElement('div'); grid.className = 'ep-grid scroll';
+      const show = idx => {
+        tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === idx));
+        grid.innerHTML = '';
+        grid.scrollTop = 0;
+        EMOJI_SETS[idx].list.split(' ').forEach(em => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = em; b.setAttribute('aria-label', 'Реакция ' + em);
+          if (mine.has(em)) b.classList.add('on');
+          b.addEventListener('click', () => {closeEmojiPicker(); toggleReaction(msg, em);});
+          grid.appendChild(b);
+        });
+      };
+      EMOJI_SETS.forEach((set, i) => {
+        const t = document.createElement('button');
+        t.type = 'button'; t.textContent = set.icon;
+        t.addEventListener('click', () => show(i));
+        tabs.appendChild(t);
+      });
+      emojiEl.appendChild(tabs); emojiEl.appendChild(grid);
+      show(0);
+      emojiEl.style.visibility = 'hidden';
+      emojiEl.classList.remove('hidden');
+      const r = anchorBtn.getBoundingClientRect();
+      const w = emojiEl.offsetWidth, h = emojiEl.offsetHeight;
+      let left = wrap.classList.contains('mine') ? r.right - w : r.left;
+      left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+      let top = r.bottom + 6;
+      if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+      emojiEl.style.left = left + 'px'; emojiEl.style.top = top + 'px';
+      emojiEl.style.visibility = '';
+    }
+    document.addEventListener('click', e => {
+      if (emojiEl.classList.contains('hidden')) return;
+      if (emojiEl.contains(e.target) || menuEl.contains(e.target)) return;
+      closeEmojiPicker();
+    });
+    document.addEventListener('keydown', e => {if (e.key === 'Escape') closeEmojiPicker();});
+    window.addEventListener('resize', closeEmojiPicker);
+    document.getElementById('messages').addEventListener('scroll', closeEmojiPicker);
 
     /* ====================== ЗАПУСК ====================== */
     function initApp() {
