@@ -697,12 +697,12 @@
   #app{ grid-template-rows:minmax(0, 1fr); overflow:hidden; }
   #main, #sidebar, #chat{ overflow:hidden; }
 
-  /* На телефонах живое размытие не успевает за прокруткой — оставляем стекло без него */
-  @media (hover:none) and (pointer:coarse){
-    :root[data-glass="on"], :root[data-glass="on"] *{
-      --glass-bg:color-mix(in srgb, var(--surface) 84%, transparent) !important;
-      -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
-    }
+  #glass-seg{ grid-template-columns:repeat(3, 1fr); }
+  #glass-seg button{ padding:9px 4px; font-size:13px; line-height:1.2; }
+  /* «Стекло» — те же капсулы, но без живого размытия */
+  :root[data-blur="off"][data-glass="on"], :root[data-blur="off"][data-glass="on"] *{
+    --glass-bg:color-mix(in srgb, var(--surface) 84%, transparent) !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
   }
 
   /* ---------- Админка ---------- */
@@ -776,9 +776,11 @@ function loadAppearance(){
       theme: o.theme === 'light' ? 'light' : 'dark',
       accent: ACCENTS.some(a => a.id === o.accent) ? o.accent : 'orange',
       wallpaper: o.wallpaper !== false,
-      glass: o.glass === true
+      // раньше тут было true/false: на телефоне переводим в «стекло» без размытия, на ПК — в жидкое
+      glass: ['off','frost','liquid'].includes(o.glass) ? o.glass
+           : o.glass === true ? (window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 'frost' : 'liquid') : 'off'
     };
-  }catch(e){ return { theme:'dark', accent:'orange', wallpaper:true, glass:false }; }
+  }catch(e){ return { theme:'dark', accent:'orange', wallpaper:true, glass:'off' }; }
 }
 let appearance = loadAppearance();
 function applyAppearance(){
@@ -788,7 +790,8 @@ function applyAppearance(){
   const txt = THEME_TEXT[appearance.theme];
   root.setAttribute('data-theme', appearance.theme);
   root.setAttribute('data-wallpaper', appearance.wallpaper ? 'on' : 'off');
-  root.setAttribute('data-glass', appearance.glass ? 'on' : 'off');
+  root.setAttribute('data-glass', appearance.glass === 'off' ? 'off' : 'on');
+  root.setAttribute('data-blur', appearance.glass === 'liquid' ? 'on' : 'off');
   root.style.setProperty('--accent', accent);
   // цвет текста на кнопках/пузырях подбираем по контрасту
   root.style.setProperty('--on-accent', contrastRatio(accent, '#1B1208') >= contrastRatio(accent, '#FFFFFF') ? '#1B1208' : '#FFFFFF');
@@ -974,8 +977,10 @@ applyAppearance();
       <p class="eyebrow">Стиль панелей</p>
       <div class="seg" id="glass-seg">
         <button type="button" data-glass-value="off" aria-pressed="true">Обычный</button>
-        <button type="button" data-glass-value="on" aria-pressed="false">Жидкое стекло</button>
+        <button type="button" data-glass-value="frost" aria-pressed="false">Стекло</button>
+        <button type="button" data-glass-value="liquid" aria-pressed="false">Жидкое стекло</button>
       </div>
+      <p class="hint" style="margin-top:8px;">«Жидкое стекло» с размытием может тормозить на телефонах.</p>
     </div>
 
     <div class="set-block">
@@ -2059,7 +2064,7 @@ function syncSettingsUI(){
   document.querySelectorAll('#wallpaper-seg button').forEach(b =>
     b.setAttribute('aria-pressed', String((b.dataset.wallpaperValue === 'on') === appearance.wallpaper)));
   document.querySelectorAll('#glass-seg button').forEach(b =>
-    b.setAttribute('aria-pressed', String((b.dataset.glassValue === 'on') === appearance.glass)));
+    b.setAttribute('aria-pressed', String(b.dataset.glassValue === appearance.glass)));
   document.getElementById('swatch-name').textContent = ACCENTS.find(a => a.id === appearance.accent).name;
 }
 document.getElementById('theme-seg').addEventListener('click', e => {
@@ -2074,7 +2079,7 @@ document.getElementById('wallpaper-seg').addEventListener('click', e => {
 });
 document.getElementById('glass-seg').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
-  appearance.glass = b.dataset.glassValue === 'on';
+  appearance.glass = b.dataset.glassValue;
   applyAppearance(); saveAppearance(); syncSettingsUI(); measurePanels();
 });
 swatchesEl.addEventListener('click', e => {
@@ -3355,9 +3360,9 @@ function measurePanels(){
   const chat = document.getElementById('chat');
   const h = sel => { const el = chat.querySelector(sel); return el ? el.offsetHeight : 0; };
   const pin = chat.querySelector('#pin-bar');
-  panelTop = appearance.glass ? h(':scope > header') + h('#status-banner') + h('#pin-bar') + (pin.offsetHeight ? 4 : 0) : 0;
+  panelTop = appearance.glass !== 'off' ? h(':scope > header') + h('#status-banner') + h('#pin-bar') + (pin.offsetHeight ? 4 : 0) : 0;
   chat.style.setProperty('--gt', panelTop + 'px');
-  chat.style.setProperty('--gb', (appearance.glass ? h('#inputbar') : 0) + 'px');
+  chat.style.setProperty('--gb', (appearance.glass !== 'off' ? h('#inputbar') : 0) + 'px');
   if(stickBottom) msgList.scrollTop = msgList.scrollHeight;
 }
 if(window.ResizeObserver){
